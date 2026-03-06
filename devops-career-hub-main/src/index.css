@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Background Theme (Black + Deep Blue) */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    /* Card Theme (Blue Glass Effect) */
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    /* Primary DevOps Blue */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary Dark */
+    --secondary: 222 47% 13%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent Blue Glow */
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 222 47% 16%;
+    --input: 222 47% 16%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Gradient Background */
+    --hero-gradient: linear-gradient(
+      135deg,
+      hsl(222 47% 7%) 0%,
+      hsl(217 40% 12%) 50%,
+      hsl(222 47% 7%) 100%
+    );
+
+    /* Blue Glow Effects */
+    --glow-cyan: 0 0 35px hsl(217 91% 60% / 0.25);
+    --glow-purple: 0 0 35px hsl(217 91% 60% / 0.18);
+
+    /* Card Shadows */
+    --card-shadow: 0 4px 24px hsl(222 47% 5% / 0.6);
+    --card-shadow-hover: 0 10px 40px hsl(217 91% 60% / 0.25);
+
+    /* Blue Border Glow */
+    --card-glow-border: hsl(217 91% 60% / 0.4);
+
+    /* Sidebar Theme */
+    --sidebar-background: 222 47% 9%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 13%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 222 47% 16%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--hero-gradient);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-foreground mb-2 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-lg mb-12;
+  }
+
+  /* Blue Glass Cards */
+  .glass-card {
+    @apply bg-card border border-border rounded-xl p-6 transition-all duration-300;
+    box-shadow: var(--card-shadow);
+    backdrop-filter: blur(12px);
+  }
+
+  .glass-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--card-glow-border);
+    transform: translateY(-6px);
+  }
+
+  /* Blue Glow Text */
+  .glow-text {
+    text-shadow: 0 0 40px hsl(217 91% 60% / 0.35);
+  }
+}
